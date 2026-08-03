@@ -1,1 +1,0 @@
-import type { InputHTMLAttributes } from 'react'; export function Input({label,error,...props}:InputHTMLAttributes<HTMLInputElement>&{label?:string;error?:string}){return <label className="field">{label&&<span>{label}</span>}<input {...props}/>{error&&<small className="error">{error}</small>}</label>}
