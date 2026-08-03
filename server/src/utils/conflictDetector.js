@@ -1,0 +1,3 @@
+import { getModel } from '../models/catalog.js';
+const overlap = (a, b) => a.startTime < b.endTime && b.startTime < a.endTime;
+export async function detectTimetableConflicts({ slots = [], classSection, academicYear, excludeId }) { const existing = await getModel('Timetable').find({ academicYear, _id: { $ne: excludeId }, status: 'active' }).lean(); const conflicts = []; for (const slot of slots) for (const table of existing) for (const other of table.slots) if (slot.day === other.day && overlap(slot, other) && (String(table.classSection) === String(classSection) || String(slot.faculty) === String(other.faculty) || (slot.room && slot.room === other.room))) conflicts.push({ slot, conflictWith: table._id }); return conflicts; }

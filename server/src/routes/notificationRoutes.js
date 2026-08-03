@@ -1,0 +1,1 @@
+import { notifications } from '../controllers/operationsController.js'; import { crudRoutes } from './helpers.js'; export default crudRoutes(notifications, 'notifications', undefined, { restore: false });

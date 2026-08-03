@@ -1,0 +1,1 @@
+import { Router } from 'express';import { protect,authorize } from '../middleware/auth.js';import { attendancePercentage } from '../controllers/operationsController.js';const r=Router();r.use(protect,authorize('super_admin','admin','faculty'));r.get('/attendance/:studentId',attendancePercentage);export default r;

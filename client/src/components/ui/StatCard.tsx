@@ -1,0 +1,1 @@
+import { Card } from './Card'; export function StatCard({label,value}:{label:string;value:string|number}){return <Card className="stat-card"><span>{label.replace(/([A-Z])/g,' $1')}</span><strong>{value}</strong></Card>}

@@ -1,0 +1,2 @@
+import ExcelJS from 'exceljs';
+export async function excelExport(res, sheetName, rows) { const book = new ExcelJS.Workbook(); const sheet = book.addWorksheet(sheetName); if (rows.length) { sheet.columns = Object.keys(rows[0]).map((key) => ({ header: key, key, width: 20 })); sheet.addRows(rows); } res.setHeader('Content-Type','application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'); res.setHeader('Content-Disposition',`attachment; filename="${sheetName}.xlsx"`); await book.xlsx.write(res); res.end(); }

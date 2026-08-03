@@ -1,0 +1,3 @@
+import { Router } from 'express'; import { protect,authorize } from '../middleware/auth.js'; import { audit } from '../middleware/audit.js';
+export const admin = ['super_admin','admin'];
+export function crudRoutes(controller, resource, roles=admin, { restore=false }={}) { const r=Router(); r.use(protect); r.route('/').get(controller.list).post(authorize(...roles),audit(`${resource}.create`,resource),controller.create); r.route('/:id').get(controller.get).patch(authorize(...roles),audit(`${resource}.update`,resource),controller.update).delete(authorize(...roles),audit(`${resource}.delete`,resource),controller.remove); if(restore)r.post('/:id/restore',authorize(...admin),controller.restore); return r; }

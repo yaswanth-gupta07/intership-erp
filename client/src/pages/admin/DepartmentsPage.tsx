@@ -1,0 +1,1 @@
+import {CrudPage}from '@/pages/CrudPage'; export default function DepartmentsPage(){return <CrudPage title="Departments" endpoint="/departments" fields={[{"key":"name","label":"Name"},{"key":"code","label":"Code"}]} />}

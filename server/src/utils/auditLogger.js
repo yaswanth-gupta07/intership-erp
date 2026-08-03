@@ -1,0 +1,2 @@
+import { getModel } from '../models/catalog.js';
+export async function auditLog(req, action, resource, resourceId, metadata = {}) { try { await getModel('AuditLog').create({ user: req.user?._id, action, resource, resourceId, method: req.method, path: req.originalUrl, ip: req.ip, userAgent: req.get('user-agent'), metadata }); } catch (error) { console.error('Audit log failure:', error.message); } }

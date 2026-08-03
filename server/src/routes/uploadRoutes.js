@@ -1,0 +1,1 @@
+import { Router } from 'express';import { protect } from '../middleware/auth.js';import { upload,uploadToCloudinary } from '../middleware/upload.js';import { ok } from '../utils/apiResponse.js';const r=Router();r.post('/',protect,upload.single('file'),uploadToCloudinary,(req,res)=>ok(res,req.upload,'Uploaded'));export default r;

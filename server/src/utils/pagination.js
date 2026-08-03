@@ -1,0 +1,1 @@
+export function page(query) { const limit = Math.min(Math.max(Number(query.limit) || 20, 1), 100); const current = Math.max(Number(query.page) || 1, 1); return { limit, skip: (current - 1) * limit, current }; }

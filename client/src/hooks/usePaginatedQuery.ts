@@ -1,0 +1,1 @@
+import {useQuery}from '@tanstack/react-query';import {getList}from '@/lib/api'; export function usePaginatedQuery<T>(endpoint:string,params:Record<string,unknown>={}){return useQuery({queryKey:['list',endpoint,params],queryFn:()=>getList<T>(endpoint,params)});}

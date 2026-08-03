@@ -1,0 +1,13 @@
+{
+  "name": "edu-manage-pro-monorepo",
+  "version": "2.0.0",
+  "description": "Enterprise Academic ERP System - Full Stack Monorepo",
+  "private": true,
+  "scripts": {
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server",
+    "build:client": "npm run build --prefix client",
+    "dev": "npm run server"
+  }
+}

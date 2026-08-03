@@ -1,0 +1,1 @@
+import {CrudPage}from '@/pages/CrudPage'; export default function TransportPage(){return <CrudPage title="Transport routes" endpoint="/transport/routes" fields={[{"key":"name","label":"Name"},{"key":"stops","label":"Stops","type":"textarea"}]} />}

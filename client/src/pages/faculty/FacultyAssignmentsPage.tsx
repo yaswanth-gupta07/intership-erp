@@ -1,0 +1,1 @@
+import {CrudPage}from '@/pages/CrudPage';export default function FacultyAssignmentsPage(){return <CrudPage title="Assignments" endpoint="/assignments" fields={[{"key":"title","label":"Title"},{"key":"description","label":"Description","type":"textarea"}]}/>}

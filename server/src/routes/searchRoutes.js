@@ -1,0 +1,1 @@
+import { Router } from 'express';import { protect } from '../middleware/auth.js';import { search } from '../controllers/searchController.js';const r=Router();r.get('/',protect,search);export default r;
