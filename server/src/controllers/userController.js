@@ -1,4 +1,5 @@
 import User from '../models/User.js';
+import { getModel } from '../models/catalog.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { ok, created } from '../utils/apiResponse.js';
 import { auditLog } from '../utils/auditLogger.js';
@@ -90,6 +91,18 @@ export async function create(req, res, next) {
       status,
       emailVerified: true,
     });
+
+    if (role === 'faculty') {
+      const Faculty = getModel('Faculty');
+      const year = new Date().getFullYear();
+      const n = (await Faculty.countDocuments()) + 1;
+      await Faculty.create({
+        user: user._id,
+        employeeId: `FAC${year}${String(n).padStart(4, '0')}`,
+        status: 'active',
+        joiningDate: new Date(),
+      });
+    }
 
     await auditLog(req, 'User.created', 'User', user._id);
     created(res, safe(user), 'User created');

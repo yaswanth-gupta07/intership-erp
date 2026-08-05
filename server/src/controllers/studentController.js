@@ -66,6 +66,9 @@ export async function get(req, res, next) {
       .findOne({ _id: req.params.id, deletedAt: null })
       .populate('user department course program classSection semester academicYear');
     if (!row) throw new AppError('Student not found', 404);
+    if (req.user.role === 'student' && String(row.user?._id || row.user) !== String(req.user._id)) {
+      throw new AppError('Insufficient permissions', 403);
+    }
     ok(res, row);
   } catch (e) {
     next(e);
@@ -206,6 +209,18 @@ export async function update(req, res, next) {
 const base = crud('Student', { softDelete: true, populate: 'user department course program classSection semester' });
 export const remove = base.remove;
 export const restore = base.restore;
+
+export async function getMe(req, res, next) {
+  try {
+    const row = await Student()
+      .findOne({ user: req.user._id, deletedAt: null })
+      .populate('user department course program classSection semester academicYear');
+    if (!row) throw new AppError('Student profile not found', 404);
+    ok(res, row);
+  } catch (e) {
+    next(e);
+  }
+}
 
 export async function generateStudentId(req, res, next) {
   try {

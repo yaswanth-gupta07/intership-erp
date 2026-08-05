@@ -25,7 +25,7 @@ function DataTable({
     return Array.from(
       new Set(
         items.flatMap(
-          (x) => Object.keys(x).filter((k) => !["_id", "__v", "password", "updatedAt", "createdAt", "user", "department", "course", "program"].includes(k))
+          (x) => Object.keys(x).filter((k) => !["_id", "__v", "password", "updatedAt", "createdAt", "user", "deletedAt"].includes(k))
         )
       )
     ).slice(0, 6);
